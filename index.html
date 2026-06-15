@@ -13,11 +13,8 @@
 
 	<link type="text/css" rel="stylesheet" href="css/style.css" />
 	<link rel="shortcut icon" type="image/x-icon" href="img/favicon.png">
-	<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;700&display=swap" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-
-
 
 </head>
 
@@ -39,88 +36,180 @@
 
 	<div class="container">
 		<div class="content">
-			<h1 data-aos="fade-in">I’m Ariel, a Product Designer based in Tel Aviv.<br>
-				I'm passionate about the relationship between design, experience, and business impact. <br>
-				<div class="more-bio" data-aos="fade-in">* I also love writing, building digital products, singing in the shower and I make a hell of an omelette.</div></h1>
+			<div class="intro-block" data-aos="fade-in">
+				<div class="intro">
+					<p>I'm Ariel, a product designer and software builder from Tel Aviv, Israel. For the past 3+ years, I've been mostly working on <a href="https://www.langotalk.org" target="_blank">Langotalk</a>, an AI language learning app.</p>
+					<p>Before that, I spent 10+ years designing consumer products at great companies, such as <a href="https://www.waze.com" target="_blank">Waze</a>, <a href="https://www.mixtiles.com" target="_blank">Mixtiles</a>, <a href="https://www.hellosimply.com" target="_blank">Simply</a> and more.</p>
+					<p>Currently looking for my next opportunity - a design role on a team working on a hard problem, with smart people I can learn from during this exciting new era.</p>
+				</div>
+				<div class="intro-avatar-wrap" id="intro-avatar-wrap" hidden>
+					<div id="intro-avatar" class="intro-avatar-grid" aria-hidden="true"></div>
+				</div>
+			</div>
 
-			<a href="mixtiles.html" data-aos="fade-in">
-				<div class="project full-width mixtiles-project" id="mixtiles-thumbnail">
-					<img src="img/thumbnail/mixtiles@2x.png" />
-					<div class="project-description">
-						<h2>Mixtiles</h2>
-						<p>I’m currently leading the UX of new products at Mixtiles and taking part of its growth team.</p>
-						<div class="button">View Project</div>
+			<div class="cv" data-aos="fade-in">
+
+				<div class="cv-row">
+					<span class="cv-date">2023 — Present</span>
+					<h2>Langotalk</h2>
+					<p>As a solo founder, I built Langotalk—a language learning app with real-time AI lessons—to over 10,000 paying users and $1M in annual revenue in under two years.</p>
+					<div class="cv-gallery" id="langotalk-gallery">
+						<div class="cv-gallery-track">
+							<div class="cv-gallery-slide">
+								<div class="cv-gallery-media-frame">
+									<img src="works/langotalk1.png" alt="Langotalk app on phone">
+								</div>
+							</div>
+							<div class="cv-gallery-slide">
+								<div class="cv-gallery-media-frame">
+									<img src="works/langotalk2.png" alt="Langotalk app interface">
+								</div>
+							</div>
+							<div class="cv-gallery-slide cv-gallery-slide--video">
+								<div class="cv-gallery-media-frame cv-gallery-video-frame">
+									<video src="works/langotalk_video.mp4" aria-label="Langotalk product demo"></video>
+									<span class="cv-gallery-video-badge" aria-hidden="true"></span>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-			</a>
 
-
-			<a href="joytunes.html" data-aos="fade-in">
-				<div class="project full-width joytunes-project" id="joytunes-thumbnail">
-					<img src="img/thumbnail/joytunes@2x.png" />
-					<div class="project-description">
-						<h2>JoyTunes</h2>
-						<p>I helped JoyTunes take its main app, Simply Piano, to new heights.</p>
-						<div class="button">View Project</div>
+				<div class="cv-row">
+					<span class="cv-date">2019 — 2022</span>
+					<h2><a href="mixtiles.html">Mixtiles</a></h2>
+					<p>I led the design of new products at Mixtiles, a direct-to-consumer e-commerce company. Worked closely with the growth team on experiments. During my time there we saw the company growing from $20-$30M / year to over $100M / year in revenue.</p>
+					<div class="cv-gallery" id="mixtiles-gallery">
+						<div class="cv-gallery-track">
+							<div class="cv-gallery-slide">
+								<div class="cv-gallery-media-frame">
+									<img src="works/mixtiles.png" alt="Mixtiles app interface">
+								</div>
+							</div>
+							<div class="cv-gallery-slide">
+								<div class="cv-gallery-media-frame">
+									<img src="works/mixtiles2.png" alt="Mixtiles web interface">
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-			</a>
 
+				<div class="cv-row">
+					<span class="cv-date">2018 — 2019</span>
+					<h2><a href="joytunes.html">Simply</a></h2>
+					<p>I was a senior designer working on Simply Piano - one of the top music learning apps in the world, now generating over $100M/year. My role was working on the core product experience of Simply Piano and designing dozens of A/B test to support our growth.</p>
+				</div>
 
-			<a href="waze.html"  data-aos="fade-in">
-				<div class="project full-width waze-project" id="waze-thumbnail">
-					<img src="img/thumbnail/waze@2x.png" />
-					<div class="project-description">
-						<h2>Waze Map Editor</h2>
-						<p>I helped a fantastic community of map editors improve navigation of the entire world in one platform.</p>
-						<div class="button">View Project</div>
+				<div class="cv-row">
+					<span class="cv-date">2017 — 2018</span>
+					<h2><a href="waze.html">Waze</a></h2>
+					<p>Led design of the Waze Map Editor at Google. Architected systems like lane guidance used by 150M monthly active users.</p>
+				</div>
+
+				<div class="cv-row">
+					<span class="cv-date">Sprints</span>
+					<h2>Other selected work</h2>
+					<p>Snippets from short design sprints and contract projects for teams that needed focused product work — from growth experiments to core UX overhauls.</p>
+					<div class="cv-gallery" id="sprints-gallery">
+						<div class="cv-gallery-track">
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/flows1.png" alt="Flows workforce communication">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Flows" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Flows</p>
+										<p class="cv-sprint-info-text">Workforce communication platform — a Slack competitor. I helped the team develop a polished, professional prototype before they raised funding.</p>
+									</div>
+								</div>
+							</div>
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/flows2.png" alt="Flows app interface">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Flows" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Flows</p>
+										<p class="cv-sprint-info-text">Workforce communication platform — a Slack competitor. I helped the team develop a polished, professional prototype before they raised funding.</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/ai-chords-helper.png" alt="Chords Finder app">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Chords Finder" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Chords Finder</p>
+										<p class="cv-sprint-info-text">Consumer app for musicians with AI-powered chord suggestions based on live audio input — built to feel instant and intuitive on stage or at home.</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/emerix.png" alt="Emerix supply chain platform">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Emerix" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Emerix</p>
+										<p class="cv-sprint-info-text">AI supply chain execution platform. I joined after their seed round to help shape a solid product foundation ahead of Series A.</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/mucho-2.png" alt="Mucho habit-forming app">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Mucho" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Mucho</p>
+										<p class="cv-sprint-info-text">AI-powered positive habit-forming consumer app, designed to make daily routines feel lightweight, encouraging, and easy to stick with.</p>
+									</div>
+								</div>
+							</div>
+							<div class="cv-gallery-slide cv-gallery-slide--sprint">
+								<div class="cv-sprint-work">
+									<img src="works/mucho-1.png" alt="Mucho app interface">
+									<button type="button" class="cv-sprint-info-btn" aria-label="About Mucho" aria-expanded="false"><span class="cv-sprint-info-icon" aria-hidden="true"><span class="cv-sprint-info-icon-dot"></span><span class="cv-sprint-info-icon-stem"></span></span></button>
+									<div class="cv-sprint-info-panel">
+										<p class="cv-sprint-info-title">Mucho</p>
+										<p class="cv-sprint-info-text">AI-powered positive habit-forming consumer app, designed to make daily routines feel lightweight, encouraging, and easy to stick with.</p>
+									</div>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-			</a>
 
-
-			<a href="/felipe" target="_blank" data-aos="fade-in">
-				<div class="project full-width felipe-project">
-					<img src="img/thumbnail/felipe@2x.png" />
-					<div class="project-description">
-						<h2>Felipe (Sketch Plugin)</h2>
-						<p>I built an innovative Sketch Plugin that got some people talking about and featuring it.</p>
-						<div class="button">Visit Website</div>
-					</div>
-				</div>
-			</a>
-
-
-			<a href="https://medium.muz.li/ui-ux-case-study-designing-a-better-cinema-experience-29abc7cfb94f" target="_blank" data-aos="fade-in">
-				<div class="project full-width cinema-project" id="cinema-thumbnail">
-					<img src="img/thumbnail/cinema@2x.png" />
-					<div class="project-description">
-						<h2>Cinema App</h2>
-						<p>I designed a cinema app experience and I shared my process in a case study that went viral.</p>
-						<div class="button">Read Case Study</div>
-					</div>
-				</div>
-			</a>
+			</div>
 
 		</div>
 		<!--content-->
 	</div>
 	<!--container-->
 
+	<div class="cv-video-lightbox" id="cv-video-lightbox" hidden>
+		<button type="button" class="cv-video-lightbox-close" aria-label="Close video"></button>
+		<div class="cv-video-lightbox-inner">
+			<video loop playsinline></video>
+		</div>
+	</div>
+
 	<div class="container">
 		<div class="content">
 
 			<div id="footer">
-				<a href="/">
-					<div class="logo">
-						ARIEL VERBER
-					</div>
-				</a>
+				<div class="footer-brand">
+					<a href="/">
+						<div class="logo">
+							ARIEL VERBER
+						</div>
+					</a>
+				</div>
 				<div class="navigation">
-					<a href="https://twitter.com/arielopie" target="_blank">Twitter</a> <span class="slash">/</span>
-					<a href="https://medium.com/@arielverber" target="_blank">Medium</a> <span class="slash">/</span>
+					<a href="mailto:hi@arielverber.com">hi@arielverber.com</a> <span class="slash">/</span>
 					<a href="https://www.instagram.com/ariel.verber/" target="_blank">Instagram</a> <span class="slash">/</span>
-					<a href="https://www.facebook.com/arielverber/" target="_blank">Facebook</a>
+					<a href="https://www.linkedin.com/in/arielverber/" target="_blank">LinkedIn</a> <span class="slash">/</span>
+					<span class="footer-year"></span>
 				</div>
 			</div>
 
@@ -128,30 +217,43 @@
 	</div>
 
 	<script type="text/javascript" src="js/scripts.js"></script>
+	<script type="text/javascript" src="js/pixel-grid.js"></script>
+	<script type="text/javascript" src="js/home-avatar.js"></script>
+	<script type="text/javascript" src="js/intro-avatar-hover.js"></script>
+	<script type="text/javascript" src="js/cv-gallery.js"></script>
 	<script type="text/javascript" src="js/aos.js"></script>
 	<script>
-			AOS.init({
-			  // Global settings:
-			  disable: 'mobile', // accepts following values: 'phone', 'tablet', 'mobile', boolean, expression or function
-			  startEvent: 'DOMContentLoaded', // name of the event dispatched on the document, that AOS should initialize on
-			  initClassName: 'aos-init', // class applied after initialization
-			  animatedClassName: 'aos-animate', // class applied on animation
-			  useClassNames: false, // if true, will add content of `data-aos` as classes on scroll
-			  disableMutationObserver: false, // disables automatic mutations' detections (advanced)
-			  debounceDelay: 50, // the delay on debounce used while resizing window (advanced)
-			  throttleDelay: 99, // the delay on throttle used while scrolling the page (advanced)
-
-
-			  // Settings that can be overridden on per-element basis, by `data-aos-*` attributes:
-			  offset: -300, // offset (in px) from the original trigger point
-			  delay: 0, // values from 0 to 3000, with step 50ms
-			  duration: 500, // values from 0 to 3000, with step 50ms
-			  easing: 'ease', // default easing for AOS animations
-			  once: true, // whether animation should happen only once - while scrolling down
-			  mirror: false, // whether elements should animate out while scrolling past them
-			  anchorPlacement: 'top-bottom', // defines which position of the element regarding to window should trigger the animation
-
-			});
+		if (window.HOME_AVATAR && window.HOME_AVATAR.pixels && window.HOME_AVATAR.pixels.length) {
+			var introAvatarWrap = document.getElementById('intro-avatar-wrap');
+			var introAvatar = document.getElementById('intro-avatar');
+			introAvatarWrap.hidden = false;
+			PixelGrid.render(introAvatar, window.HOME_AVATAR);
+			initIntroAvatarHover(introAvatarWrap, introAvatar);
+		}
+	</script>
+	<script>
+		document.querySelectorAll('.cv-gallery').forEach(function (gallery) {
+			initCvGallery(gallery);
+		});
+	</script>
+	<script>
+		AOS.init({
+		  disable: 'mobile',
+		  startEvent: 'DOMContentLoaded',
+		  initClassName: 'aos-init',
+		  animatedClassName: 'aos-animate',
+		  useClassNames: false,
+		  disableMutationObserver: false,
+		  debounceDelay: 50,
+		  throttleDelay: 99,
+		  offset: -300,
+		  delay: 0,
+		  duration: 500,
+		  easing: 'ease',
+		  once: true,
+		  mirror: false,
+		  anchorPlacement: 'top-bottom',
+		});
 	</script>
 
 </body>

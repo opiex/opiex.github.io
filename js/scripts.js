@@ -7,4 +7,8 @@ m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
 ga('create', 'UA-26883385-2', 'auto');
 ga('send', 'pageview');
 
+document.querySelectorAll('.footer-year').forEach(function (el) {
+  el.textContent = '\u00A9 ' + new Date().getFullYear();
+});
+
 console.log("shalom.");
