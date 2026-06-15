@@ -845,7 +845,7 @@ body.cv-video-lightbox-open {
 
 .about-image{
   display: inline-block;
-  border-radius: 16px;
+  border-radius: 8px;
   overflow: hidden;
   line-height: 0;
 }
@@ -855,7 +855,7 @@ body.cv-video-lightbox-open {
   max-width: 300px;
   width: 100%;
   vertical-align: top;
-  border-radius: 16px;
+  border-radius: 8px;
 }
 
 .about-content{
