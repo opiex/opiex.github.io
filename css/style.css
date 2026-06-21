@@ -394,8 +394,7 @@ a:hover {
 
 .side-projects {
   margin-top: 0;
-  padding: 52px 0 64px;
-  border-bottom: 1px solid rgba(199, 176, 184, 0.35);
+  padding: 52px 0 0px;
 }
 
 .side-projects h2 {
