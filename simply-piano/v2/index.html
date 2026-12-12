@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simply Piano redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@300;400;500;600;700&family=Noto+Music&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f5eff3;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.page{position:relative;width:1920px;padding:90px 50px 110px;display:grid;grid-template-columns:repeat(2,874px);justify-content:center;gap:60px 60px;transform-origin:0 0}
+.page>.scr.lc2{grid-column:1/3;justify-self:center}
+/* Hero: tilted phones around the app icon */
+.hero{grid-column:1/3;position:relative;height:960px;margin-bottom:30px;border-radius:44px;overflow:hidden;background:#f8eef4}
+.stage{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(-24deg) scale(1.2)}
+.ph{position:absolute;width:896px;height:424px;margin:-212px 0 0 -448px;padding:11px;border-radius:64px;background:linear-gradient(235deg,#d9dadf,#7d7f86 22%,#e6e7ea 48%,#6e7077 76%,#c9cad0);box-shadow:0 50px 90px -40px rgba(40,10,60,.55),0 0 0 1px rgba(0,0,0,.55)}
+.ph:before{content:"";position:absolute;inset:3px;border-radius:61px;background:#000}
+.ph>.scr{width:874px;height:402px;border-radius:53px;box-shadow:none}
+.hero .icon{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:86px;overflow:hidden;isolation:isolate;box-shadow:0 40px 70px -20px rgba(40,10,90,.55),0 10px 24px -10px rgba(40,10,90,.4);z-index:5}
+.hero .icon img{display:block;width:108%;height:108%;margin:-4%}
+.lp{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:500 20px Inter,sans-serif;color:#8a7f95;text-decoration:none}
+
+/* Screen: plain rounded rectangle at landscape phone size */
+.scr{position:relative;width:874px;height:402px;border-radius:30px;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 120% at 85% -10%,#2a1f7a 0%,transparent 55%),radial-gradient(70% 100% at 0% 110%,#123a6a 0%,transparent 55%),#0b0d2a;
+  box-shadow:0 40px 70px -40px rgba(40,10,60,.45),0 14px 30px -20px rgba(40,10,60,.3)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;margin:0;letter-spacing:-.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 20px;border-radius:20px;font:600 14px Inter,sans-serif;color:#fff;background:linear-gradient(90deg,#8b3dff,#4f6bff)}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.x{position:absolute;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);z-index:5}
+.x svg{width:14px;height:14px;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.dots3{position:absolute;right:16px;top:16px;display:flex;flex-direction:column;gap:3px}.dots3 i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.7)}
+
+/* 1. Who's playing */
+.scr:after{content:"";position:absolute;left:11px;top:50%;width:36px;height:124px;margin-top:-62px;border-radius:18px;background:#000;z-index:50}
+.who{background:radial-gradient(70% 90% at 80% 0%,#1d2a7a 0%,transparent 60%),linear-gradient(160deg,#0f1a4d,#0a1030)}
+.who .set{position:absolute;right:22px;top:20px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.who .set svg{width:22px;height:22px;fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.who h1{position:absolute;left:0;right:0;top:50px;text-align:center;font:600 24px Inter,sans-serif;letter-spacing:-.01em}
+.prof{position:absolute;left:0;right:0;top:118px;display:flex;justify-content:center;gap:16px}
+.pc{position:relative;width:164px;height:220px;border-radius:22px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;align-items:center;padding-top:26px}
+.pc.sel{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),0 12px 36px -16px #3a86f5}
+.pc>img{width:96px;height:96px;border-radius:50%}
+.pc b{margin-top:16px;font:600 18px Inter,sans-serif;letter-spacing:-.01em}
+.pc span{margin-top:3px;font-size:12px;font-weight:600}
+.dots3{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:3px}.dots3 i{width:3.5px;height:3.5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.pc.add{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);justify-content:center;padding:0;gap:12px}
+.pc.add i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.pc.add i svg{width:18px;height:18px;fill:none;stroke:rgba(255,255,255,.7);stroke-width:2;stroke-linecap:round}
+.pc.add span{margin:0;font-size:13px;font-weight:500;color:rgba(255,255,255,.55)}
+
+/* 2. Courses: minimal, image-led cards */
+.mc{background:radial-gradient(70% 90% at 80% 0%,#1d2a7a 0%,transparent 60%),linear-gradient(160deg,#0f1a4d,#0a1030)}
+.side{position:absolute;left:58px;top:50%;transform:translateY(-50%);width:74px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:13px 0;gap:10px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.side a{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:rgba(255,255,255,.4)}
+.side a.on{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.side svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.side .me{position:relative;margin-top:14px;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.cs .fl{position:absolute;right:28px;top:26px;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:17px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);font-size:12.5px;color:rgba(255,255,255,.7)}
+.cs .fl svg{width:20px;height:20px}
+.cs .fl b{font-size:14px;color:#fff}
+.cs{position:absolute;left:154px;right:0;top:0;bottom:0}
+.cs h2{position:absolute;left:0;top:30px;font:600 20px Inter,sans-serif;letter-spacing:-.01em}
+.row{position:absolute;left:0;top:76px;display:flex;gap:16px}
+.cd{position:relative;width:336px;height:272px;flex:none;border-radius:26px;overflow:hidden;padding:22px;background:radial-gradient(60% 70% at 74% 52%,var(--g),transparent 70%),linear-gradient(180deg,var(--t),var(--b))}
+.cd:not(:first-child):before{content:"";position:absolute;inset:0;background:rgba(11,17,50,.66);z-index:3}
+.cd:first-child{box-shadow:0 12px 36px -16px var(--b),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08)}
+.cd .art{position:absolute;right:-20px;bottom:-30px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.cd .art svg{width:70px;height:70px;fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transform:translate(-14px,-12px)}
+.cd .cut{position:absolute;right:-16px;bottom:-14px;width:232px;height:232px;z-index:0}
+.cd .full{position:absolute;right:-70px;top:14px;width:296px;height:296px;z-index:0;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 52% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 52% 50%,#000 62%,transparent 100%)}
+.cd .k,.cd h3,.cd .m,.cd .ring,.cd .lk{position:relative;z-index:1}
+.cd .ring{position:absolute}.cd .lk{position:absolute}
+.cd .k{font-size:12px;font-weight:600;color:rgba(255,255,255,.75)}
+.cd h3{margin-top:4px;font:700 28px "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+.cd .m{margin-top:4px;font-size:13px;color:rgba(255,255,255,.8)}
+.cd .ring{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.cd .ring svg{width:38px;height:38px;transform:rotate(-90deg)}
+.cd .ring b{font:700 18px Inter,sans-serif}.cd .ring span{display:block;font-size:11px;font-weight:500;color:rgba(255,255,255,.75)}
+.cd .lk{position:absolute!important;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;z-index:4!important;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+.cd .lk svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+
+/* 3. Gameplay: light and airy, grand staff, slim fun keyboard */
+.gp{color:#111;background:radial-gradient(40% 55% at 92% 0%,rgba(255,110,190,.45),transparent 70%),radial-gradient(45% 60% at 0% 100%,rgba(70,210,240,.45),transparent 70%),radial-gradient(40% 50% at 55% -10%,rgba(140,120,255,.3),transparent 70%),linear-gradient(160deg,#b9c9fb,#c8bbf6 55%,#e6bde0)}
+.gpb{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(30,40,120,.08);z-index:3}
+.gpb i{display:block;width:34%;height:100%;background:linear-gradient(90deg,#3fd5ff,#2f7bff)}
+.pause{position:absolute;left:66px;top:16px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);z-index:4}
+.pause:before,.pause:after{content:"";position:absolute;top:17px;width:4.5px;height:16px;border-radius:2px;background:#1b2559}
+.pause:before{left:19px}.pause:after{right:19px}
+.gtools{position:absolute;right:20px;top:16px;display:flex;gap:10px;z-index:4}
+.gtools span{height:50px;min-width:50px;padding:0 14px;border-radius:25px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:15px;font-weight:700;color:#1b2559;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.gtools svg{width:23px;height:23px;fill:none;stroke:#1b2559;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#gs{position:absolute;left:0;top:0;width:874px;height:310px;z-index:2}
+.trail{position:absolute;left:140px;top:100px;width:96px;height:188px;z-index:3;background:linear-gradient(90deg,rgba(47,123,255,0),rgba(47,123,255,.12) 40%,rgba(63,170,255,.45));pointer-events:none}
+.ph2{position:absolute;left:234px;top:100px;width:4px;height:188px;border-radius:0;z-index:3;background:#2f7bff;box-shadow:0 0 12px rgba(47,123,255,.6)}
+.kbd{position:absolute;left:0;right:0;bottom:0;height:80px;display:flex;padding:8px 0 0;background:linear-gradient(180deg,rgba(26,12,52,.55),rgba(18,8,38,.85));z-index:2}
+.kbd:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(rgba(10,4,24,.5),transparent)}
+.kw{position:relative;flex:1;margin-right:1.5px;border-radius:0 0 4px 4px;background:linear-gradient(#e9e8f2,#fbfbfe 14%,#ffffff 70%,#eeeef5);box-shadow:inset 0 -4px 0 #d4d3e2,inset 0 7px 6px -5px rgba(20,10,50,.28)}
+.kw:last-child{margin-right:0}
+.kw.hit{background:linear-gradient(#8fe6f7,#b9f6ff 14%,#55dcff 70%,#2bc4ec);box-shadow:inset 0 -4px 0 #1a9fc9,inset 0 7px 6px -5px rgba(0,40,80,.3),0 0 16px rgba(63,213,255,.55)}
+.kw.hit em{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-style:normal;font-size:10px;font-weight:800;color:#06344a}
+.kk{position:absolute;top:8px;width:14px;height:44px;margin-left:-7px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#1c1530,#2d2648 50%,#1c1530);box-shadow:inset 0 -6px 0 #0c0818,inset 0 -7px 0 rgba(255,255,255,.08),2px 2px 3px rgba(10,4,24,.35);z-index:2}
+
+/* 4. Paywall */
+.pw .x{right:28px;top:24px}
+.cw{position:absolute;left:0;top:0;bottom:0;width:480px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent 96%);mask-image:linear-gradient(90deg,#000 62%,transparent 96%)}
+.coll{position:absolute;left:10px;top:-70px;width:420px;height:560px;transform:rotate(-12deg);display:grid;grid-template-columns:repeat(2,170px);gap:14px;align-content:center;justify-content:center}
+.coll img{width:170px;height:170px;object-fit:cover;border-radius:50%}
+.coll img:nth-child(2n){transform:translateY(-60px)}
+.pw .r{position:absolute;left:440px;right:70px;top:36px}
+.pw h1{font-size:34px;font-weight:800;line-height:1.02}
+.pw ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.pw li{display:flex;gap:10px;align-items:center;font-size:13.5px;color:rgba(255,255,255,.85)}
+.pw li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(63,224,232,.18);flex:none}
+.pw li i svg{width:11px;height:11px;fill:none;stroke:#3fe0e8;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.plans{display:flex;gap:10px;margin-top:18px}
+.plan{position:relative;flex:1;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.plan.on{background:rgba(179,102,255,.16);box-shadow:inset 0 0 0 2px #b366ff}
+.plan b{display:block;font-size:13px}.plan span{display:block;margin-top:3px;font:700 19px "Bricolage Grotesque",sans-serif}.plan small{font-size:11px;color:rgba(255,255,255,.55)}
+.plan .badge{position:absolute;right:10px;top:-9px;padding:3px 8px;border-radius:8px;background:#3fe0e8;color:#06222a;font-size:10.5px;font-weight:700}
+.pw .cta{margin-top:16px;width:100%;height:44px;border-radius:22px;font-size:15px}
+.pw .fine{margin-top:8px;text-align:center;font-size:11px;color:rgba(255,255,255,.45)}
+
+.fan{position:absolute;left:0;top:0;bottom:0;width:440px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.grid4{position:absolute;left:22px;top:-6px;display:grid;grid-template-columns:repeat(2,190px);gap:14px;transform:rotate(-9deg)}
+.grid4 .mini:nth-child(2n){transform:translateY(46px)}
+.mini{box-shadow:0 30px 50px -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.mini{position:relative;width:190px;height:200px;border-radius:22px;overflow:hidden;padding:14px 16px;background:radial-gradient(60% 70% at 74% 52%,var(--g),transparent 70%),linear-gradient(180deg,var(--t),var(--b));box-shadow:0 18px 36px -18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.22)}
+.mini img{position:absolute;right:-56px;top:16px;width:220px;height:220px;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 52% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 52% 50%,#000 62%,transparent 100%)}
+.mini img.cutimg{right:-30px;top:auto;bottom:-6px;width:180px;height:180px;-webkit-mask-image:none;mask-image:none}
+.mini h3{position:relative;z-index:1;font:700 18px "Bricolage Grotesque",Inter,sans-serif}
+
+/* 5. Lesson complete */
+.lc2{background:radial-gradient(60% 90% at 20% 50%,#1d2a7a 0%,transparent 60%),linear-gradient(160deg,#0f1a4d,#0a1030)}
+.reward{position:absolute;left:56px;top:24px;width:320px;height:354px;display:flex;flex-direction:column;align-items:center}
+.reward .rglow{position:absolute;left:30px;top:20px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,140,255,.45),transparent);filter:blur(8px)}
+.reward img{position:relative;width:290px;height:290px;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent);mask-image:radial-gradient(closest-side,#000 74%,transparent)}
+.reward .rl{position:relative;margin-top:-18px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.reward .rl span{font-size:11.5px;font-weight:600;color:#ffd04a;letter-spacing:.02em}
+.reward .rl b{font:700 20px "Bricolage Grotesque",Inter,sans-serif}
+.lc2 .r{position:absolute;left:390px;right:48px;top:52px}
+.lc2 .stars{display:flex;gap:6px;align-items:flex-end}.lc2 .stars svg{width:40px;height:40px;filter:drop-shadow(0 6px 12px rgba(255,190,40,.35))}.lc2 .stars svg:nth-child(2){width:50px;height:50px}
+.lc2 h1{margin-top:14px;font:700 36px "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+.lc2 .sub{margin:6px 0 0;font-size:14px;color:rgba(255,255,255,.65)}
+.lc2 .stats{display:flex;gap:10px;margin-top:20px}
+.lc2 .stat{flex:1;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.lc2 .stat span{display:block;font-size:11px;color:rgba(255,255,255,.55)}.lc2 .stat b{display:flex;align-items:center;gap:4px;margin-top:3px;font:700 22px Inter,sans-serif}
+.lc2 .fl2 svg{width:22px;height:22px}
+.lc2 .acts{display:flex;gap:10px;margin-top:20px}.lc2 .acts .btn{flex:1;height:46px;border-radius:23px;font-size:14px}
+.lc2 .acts .btn:not(.ghost){background:#fff;color:#0f1a4d}
+.conf{position:absolute;border-radius:3px;opacity:.85}
+</style>
+</head>
+<body>
+<div class="page" id="page">
+<div class="hero"><div class="stage">
+  <div class="ph" data-s="lc2" style="transform:translate(-736px,-720px)"></div>
+  <div class="ph" data-s="gp" style="transform:translate(216px,-720px)"></div>
+  <div class="ph" data-s="mc" style="transform:translate(-306px,-240px)"></div>
+  <div class="ph" data-s="gp" style="transform:translate(646px,-240px)"></div>
+  <div class="ph" data-s="pw" style="transform:translate(-616px,240px)"></div>
+  <div class="ph" data-s="who" style="transform:translate(336px,240px)"></div>
+  <div class="ph" data-s="who" style="transform:translate(-186px,720px)"></div>
+  <div class="ph" data-s="mc" style="transform:translate(766px,720px)"></div>
+</div><div class="icon"><img src="art/app-icon.png" alt="Simply Piano"></div></div>
+
+<!-- 1. Who's playing -->
+<div class="scr who">
+  <span class="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+  <h1>Who's playing?</h1>
+  <div class="prof"><div class="pc sel"><span class="dots3"><i></i><i></i><i></i></span><img src="art/av2.png" alt=""><b>Ariel</b><span style="color:#7fb2ff">Essentials</span></div><div class="pc"><span class="dots3"><i></i><i></i><i></i></span><img src="art/u-pink.png" alt=""><b>Maya</b><span style="color:#ff7ab8">Pop Hits</span></div><div class="pc"><span class="dots3"><i></i><i></i><i></i></span><img src="art/u-lion.png" alt=""><b>Leo</b><span style="color:#c79bff">Folk</span></div><div class="pc add"><i><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span>Add player</span></div>
+  </div>
+</div>
+
+<!-- 2. Courses -->
+<div class="scr mc">
+  <div class="side">
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/></svg></a>
+    <a><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></a>
+    <a><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-8"/><path d="M7.5 15h9"/></svg></a><a><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></a>
+    <img class="me" src="art/av2.png" alt="">
+  </div>
+  <div class="cs">
+    <h2>Courses</h2>
+    <span class="fl"><svg viewBox="0 0 24 24"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".6" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs><path d="M12 2.5c.6 3.2 4.8 5.6 5.8 9.6.9 3.6-1.2 8.4-5.8 8.4S5.3 17 6.1 13.5c.5-2.2 2-3.3 2.8-4.9.3 1.6 1 2.6 2.1 3 .3-3.3-.4-6.4 1-9.1z" fill="url(#fg)"/><path d="M12 12.5c.3 1.6 2.4 2.6 2.4 4.6 0 1.6-1.1 2.6-2.4 2.6s-2.4-1-2.4-2.6c0-1.3.9-2 1.4-3 .3.8.6 1.2 1 1.3 0-1-.2-2 0-2.9z" fill="#fff3c4"/></svg><b>12</b><span>day streak</span></span>
+    <div class="row"><div class="cd" style="--t:#1d5ce0;--b:#3a86f5;--g:#4f9bff"><img class="full" src="art/n5.jpg" alt=""><span class="k">Beginner</span><h3>Essentials</h3><div class="m">Lesson 7 of 10</div><div class="ring"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/><circle cx="19" cy="19" r="15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="66.0 94.2"/></svg><div><b>70%</b><span>complete</span></div></div></div><div class="cd" style="--t:#7417a3;--b:#8f22c4;--g:#a63de0"><img class="full" src="art/n4.jpg" alt=""><span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="k">Intermediate</span><h3>Folk</h3><div class="m">16 songs</div><div class="ring"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/></svg><div><b>0%</b><span>complete</span></div></div></div><div class="cd" style="--t:#d0107a;--b:#e01a88;--g:#f0389e"><img class="full" src="art/n1.jpg" alt=""><span class="lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="k">All levels</span><h3>Pop Hits</h3><div class="m">20 songs</div><div class="ring"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="4"/></svg><div><b>0%</b><span>complete</span></div></div></div></div>
+  </div>
+</div>
+
+<!-- 3. Gameplay -->
+<div class="scr gp">
+  <div class="gpb"><i></i></div>
+  <span class="pause"></span>
+  <div class="gtools"><span title="Metronome"><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z"/><path d="M12 15l5-8"/><path d="M7.5 15h9"/></svg></span><span title="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5"/></svg></span><span title="Hands"><svg viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12M11 11V4.5a1.5 1.5 0 0 1 3 0V12M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-.5A5.5 5.5 0 0 1 5 16.2L3.6 13a1.5 1.5 0 0 1 2.6-1.4L8 14"/></svg></span><span title="Speed"><svg viewBox="0 0 24 24"><path d="M4.5 17a8.5 8.5 0 1 1 15 0"/><path d="M12 13l4-4"/></svg>100%</span></div>
+  <svg id="gs" viewBox="0 0 874 310"></svg>
+  <div class="trail"></div><div class="ph2"></div>
+  <div class="kbd" id="kbd"></div>
+</div>
+
+<!-- 4. Paywall -->
+<div class="scr pw" style="background:radial-gradient(70% 90% at 20% 30%,#1d2a7a 0%,transparent 60%),linear-gradient(160deg,#0f1a4d,#0a1030)">
+  <div class="fan"><div class="grid4"><div class="mini" style="--t:#1d5ce0;--b:#3a86f5;--g:#4f9bff"><img class="" src="art/n5.jpg" alt=""><h3>Essentials</h3></div><div class="mini" style="--t:#7417a3;--b:#8f22c4;--g:#a63de0"><img class="" src="art/n4.jpg" alt=""><h3>Folk</h3></div><div class="mini" style="--t:#d0107a;--b:#e01a88;--g:#f0389e"><img class="" src="art/n1.jpg" alt=""><h3>Pop Hits</h3></div><div class="mini" style="--t:#f0712f;--b:#d9541c;--g:#ff9a55"><img class="cutimg" src="art/k6.png" alt=""><h3>Chords</h3></div></div></div>
+  <span class="x"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  <div class="r">
+    <h1>Unlock every course</h1>
+    <ul>
+      <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>25 courses and 1,000+ songs, from pop to classical</li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Feedback on every note you play</li>
+      <li><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>Up to 5 players on one plan</li>
+    </ul>
+    <div class="plans">
+      <div class="plan on"><span class="badge">Save 50%</span><b>Yearly</b><span>$119.99</span><small>$10 / month</small></div>
+      <div class="plan"><b>Monthly</b><span>$19.99</span><small>Billed monthly</small></div>
+    </div>
+    <span class="btn cta">Start 7-day free trial</span>
+    <div class="fine">Cancel anytime</div>
+  </div>
+</div>
+
+<!-- 5. Lesson complete -->
+<div class="scr lc2">
+  <div id="conf"></div>
+  <div class="reward"><span class="rglow"></span><img src="art/reward-badge-flat.jpg" alt=""><div class="rl"><span>New badge</span><b>Both Hands</b></div></div>
+  <div class="r">
+    <div class="stars" id="lstars"></div>
+    <h1>Lesson complete!</h1>
+    <p class="sub">Essentials, lesson 7 done. Lesson 8 is unlocked.</p>
+    <div class="stats">
+      <div class="stat"><span>Accuracy</span><b>94%</b></div>
+      <div class="stat"><span>Notes played</span><b>128</b></div>
+      <div class="stat"><span>Streak</span><b class="fl2"><svg viewBox="0 0 24 24"><defs><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".6" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ffd25a"/></linearGradient></defs><path d="M12 2.5c.6 3.2 4.8 5.6 5.8 9.6.9 3.6-1.2 8.4-5.8 8.4S5.3 17 6.1 13.5c.5-2.2 2-3.3 2.8-4.9.3 1.6 1 2.6 2.1 3 .3-3.3-.4-6.4 1-9.1z" fill="url(#fg2)"/><path d="M12 12.5c.3 1.6 2.4 2.6 2.4 4.6 0 1.6-1.1 2.6-2.4 2.6s-2.4-1-2.4-2.6c0-1.3.9-2 1.4-3 .3.8.6 1.2 1 1.3 0-1-.2-2 0-2.9z" fill="#fff3c4"/></svg>13</b></div>
+    </div>
+    <div class="acts"><span class="btn ghost">Play again</span><span class="btn">Next lesson</span></div>
+  </div>
+</div>
+
+<a class="lp" href="../">Loader prototype</a>
+</div>
+<script>
+(function(){
+  var page=document.getElementById('page');
+  function fit(){var s=Math.min(1,innerWidth/1920);page.style.transform='scale('+s+')';document.body.style.height=(page.offsetHeight*s)+'px'}
+  addEventListener('resize',fit);fit();
+
+  function star(c){return '<svg viewBox="0 0 24 24"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffb020"/></linearGradient></defs><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.2l-5.9 3.3 1.3-6.6L2.5 9.3l6.6-.8z" fill="url(#sg)" stroke="#ffd04a" stroke-width="1.6" stroke-linejoin="round"/></svg>'}
+  document.getElementById('lstars').innerHTML=star('#ffd34d')+star('#ffd34d')+star('#ffd34d');
+
+  // Grand staff: notes kept inside the staves, stems on the correct side
+  var gs=document.getElementById('gs'),g='';
+  var X0=72,X1=874,SP=15,T=109,B=219;
+  [T,B].forEach(function(top){
+    g+='<rect x="'+X0+'" y="'+(top-9)+'" width="'+(X1-X0)+'" height="'+(4*SP+18)+'" fill="#fff" fill-opacity=".7"/>';
+    for(var i=0;i<5;i++)g+='<line x1="'+X0+'" x2="'+X1+'" y1="'+(top+i*SP)+'" y2="'+(top+i*SP)+'" stroke="#1b1f33" stroke-width="1.5"/>';
+  });
+  g+='<line x1="'+X0+'" x2="'+X0+'" y1="'+T+'" y2="'+(B+4*SP)+'" stroke="#1b1f33" stroke-width="2.4"/>';
+  g+='<text x="'+(X0+6)+'" y="'+(T+4*SP+15)+'" font-family="Noto Music" font-size="80" fill="#1b1f33">𝄞</text>';
+  g+='<text x="'+(X0+8)+'" y="'+(B+2*SP+13)+'" font-family="Noto Music" font-size="53" fill="#1b1f33">𝄢</text>';
+  [420,700].forEach(function(x){g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(T+4*SP)+'" stroke="#1b1f33" stroke-width="1.5"/><line x1="'+x+'" x2="'+x+'" y1="'+B+'" y2="'+(B+4*SP)+'" stroke="#1b1f33" stroke-width="1.5"/>'});
+  var PX=236;
+  function yOf(top,st){return top+4*SP-st*SP/2}
+  function col(x){return x<PX-10?'#1fb8e0':(Math.abs(x-PX)<=12?'#2f7bff':'#1b1f33')}
+  function note(top,x,st,kind){ // kind: q quarter, h half
+    var y=yOf(top,st),c=col(x),down=st>=4,o='';
+    if(top===T&&st<=-2)o+='<line x1="'+(x-16)+'" x2="'+(x+16)+'" y1="'+yOf(T,-2)+'" y2="'+yOf(T,-2)+'" stroke="'+c+'" stroke-width="1.5"/>';
+    var open=kind==='h';
+    o+='<ellipse cx="'+x+'" cy="'+y+'" rx="9.9" ry="7.4" transform="rotate(-22 '+x+' '+y+')" fill="'+(open?'#fff':c)+'" stroke="'+c+'" stroke-width="'+(open?2.6:0)+'"/>';
+    var sx=down?x-8.8:x+8.8, y2=down?y+44:y-44;
+    o+='<line x1="'+sx+'" x2="'+sx+'" y1="'+y+'" y2="'+y2+'" stroke="'+c+'" stroke-width="2.7" stroke-linecap="round"/>';
+    return {svg:o,sx:sx,y2:y2,c:c};
+  }
+  // treble: C D E F | G G E C (beamed) | D E C
+  [[180,-2,'q'],[236,-1,'q'],[300,0,'q'],[360,1,'q']].forEach(function(n){g+=note(T,n[0],n[1],n[2]).svg});
+  var bm=[[460,2],[500,2],[560,0],[600,-2]].map(function(n){return note(T,n[0],n[1],'q')});
+  bm.forEach(function(n){g+=n.svg});
+  [[0,1],[2,3]].forEach(function(p){var a=bm[p[0]],b=bm[p[1]];g+='<polygon points="'+a.sx+','+(a.y2-1)+' '+b.sx+','+(b.y2-1)+' '+b.sx+','+(b.y2+6)+' '+a.sx+','+(a.y2+6)+'" fill="'+a.c+'"/>'});
+  [[740,-1,'q'],[790,0,'q'],[840,-2,'h']].forEach(function(n){g+=note(T,n[0],n[1],n[2]).svg});
+  // bass: half notes, one per half bar
+  [[180,3,'h'],[300,2,'h'],[460,4,'h'],[560,3,'h'],[740,1,'h'],[840,3,'h']].forEach(function(n){g+=note(B,n[0],n[1],n[2]).svg});
+  g+='<text x="'+PX+'" y="'+(T-17)+'" text-anchor="middle" font-family="Inter" font-size="14" font-weight="800" fill="#2f7bff">2</text>';
+  gs.innerHTML=g;
+
+  // Keyboard: four octaves, the key to play glows cyan
+  var kbd=document.getElementById('kbd'),nm='CDEFGAB',kk='',W=28;
+  for(var o=0;o<4;o++)for(var j=0;j<7;j++){var hit=(o===2&&j===1);kk+='<div class="kw'+(hit?' hit':'')+'">'+(hit?'<em>D</em>':'')+'</div>'}
+  kbd.innerHTML=kk;
+  [1,2,4,5,6].forEach(function(p){for(var o=0;o<4;o++){var d=document.createElement('div');d.className='kk';d.style.left='calc('+((o*7+p)/W)+' * 100%)';kbd.appendChild(d)}});
+
+  var cf=document.getElementById('conf'),cols=['#4f9bff','#a63de0','#ffd34d','#f0389e','#ff9a55'],c='';
+  [[380,30],[520,24],[700,36],[800,70],[830,190],[620,18],[460,60],[30,20],[20,200],[30,360],[360,380],[820,350]].forEach(function(p,i){c+='<i class="conf" style="left:'+p[0]+'px;top:'+p[1]+'px;width:'+(i%3?8:12)+'px;height:'+(i%3?8:5)+'px;background:'+cols[i%5]+';transform:rotate('+(i*37)+'deg);'+(i%4===0?'border-radius:50%':'')+'"></i>'});
+  cf.innerHTML=c;
+})();
+</script>
+<script>
+document.querySelectorAll('.ph').forEach(function(ph){var src=document.querySelector('.page>.scr.'+ph.dataset.s);var c=src.cloneNode(true);c.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});ph.appendChild(c)});
+</script>
+</body>
+</html>

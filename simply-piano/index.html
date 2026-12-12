@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simply Piano loader</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif}
+body{background:#0e0c16}
+
+/* iPhone 17: 402 x 874 pt screen */
+.dev{position:fixed;left:50%;top:50%;width:426px;height:898px;margin:-449px 0 0 -213px;transform-origin:50% 50%;will-change:transform}
+.body{position:absolute;inset:0;border-radius:68px;background:#0b0b0d;
+  box-shadow:inset 0 0 0 1.5px #3a3b40,inset 0 0 0 4px #1b1c1f,0 40px 90px -30px rgba(0,0,0,.6)}
+.btn{position:absolute;width:4px;border-radius:2px 0 0 2px;background:linear-gradient(90deg,#4a4b50,#2a2b2f)}
+.btn.a{left:-3px;top:180px;height:32px}.btn.b{left:-3px;top:236px;height:62px}.btn.c{left:-3px;top:310px;height:62px}
+.btn.d{left:auto;right:-3px;top:260px;height:96px;border-radius:0 2px 2px 0}
+.screen{position:absolute;left:12px;top:12px;width:402px;height:874px;border-radius:56px;overflow:hidden;background:#1a0b3a;isolation:isolate}
+.island{position:absolute;left:50%;top:11px;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:20}
+.bg{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+
+/* Home screen */
+.home{position:absolute;inset:0;transform-origin:center}
+.sb{position:absolute;top:17px;left:42px;right:30px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.sb>span:first-child{padding-left:8px}
+.sb .r{display:flex;gap:6px;align-items:center}
+.sb svg{display:block}
+.grid{position:absolute;left:26px;right:26px;top:72px;display:grid;grid-template-columns:repeat(4,62px);justify-content:space-between;grid-auto-rows:94px;row-gap:4px}
+.ai{display:flex;flex-direction:column;align-items:center;gap:5px}
+.ic{position:relative;width:62px;height:62px;border-radius:15px;display:grid;place-items:center;overflow:hidden;flex:none;
+  box-shadow:0 5px 12px -7px rgba(10,10,40,.5),inset 0 1px 0 rgba(255,255,255,.22)}
+.ic svg{width:33px;height:33px;fill:none;stroke:#fff;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.lb{font-size:12px;color:#fff;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.25);white-space:nowrap}
+.widget{grid-column:1/3;grid-row:1/3;width:157px;height:157px;border-radius:24px;padding:15px 16px;color:#fff;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(80,140,255,.55),rgba(60,90,220,.45));-webkit-backdrop-filter:blur(30px) saturate(1.5);backdrop-filter:blur(30px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 30px -14px rgba(10,10,60,.5)}
+.widget .c{font-size:15px;font-weight:600}.widget .t{font-size:42px;font-weight:300;letter-spacing:-.03em;line-height:1.05}
+.widget svg{width:20px;height:20px;margin-top:auto;fill:#ffd84d}
+.widget .d{font-size:12px;font-weight:600;margin-top:4px}.widget .hl{font-size:12px;opacity:.85}
+.cal{background:#fff!important}.cal b{position:absolute;top:7px;left:0;right:0;text-align:center;font-size:9.5px;font-weight:700;color:#ff3b30;letter-spacing:.04em}
+.cal i{position:absolute;top:18px;left:0;right:0;text-align:center;font-style:normal;font-size:31px;font-weight:300;color:#111;letter-spacing:-.03em}
+.search{position:absolute;left:50%;bottom:124px;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:7px 13px;border-radius:16px;color:#fff;font-size:13px;font-weight:500;
+  background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.search svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+.dock{position:absolute;left:10px;right:10px;bottom:10px;height:94px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-radius:40px;
+  background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.hicon{background:url(icon.png) center/cover!important;cursor:pointer;transition:transform .14s ease,filter .14s ease}
+.hicon.down{transform:scale(.9);filter:brightness(.8)}
+
+.heroic{position:absolute;z-index:8;border-radius:15px;background:url(icon.png) center/cover;pointer-events:none;box-shadow:0 10px 24px -10px rgba(20,0,60,.7)}
+.ring{position:absolute;z-index:7;border-radius:19px;pointer-events:none;opacity:0;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.ring.on{animation:ring 1.8s ease-out infinite}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
+.mic{position:absolute;z-index:11;border-radius:15px;background:url(icon.png) center/cover;pointer-events:none;opacity:0}
+/* The app runs in landscape: its content sits sideways until the phone turns */
+.app{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:10}
+.land{position:absolute;left:50%;top:50%;width:874px;height:402px;margin:-201px 0 0 -437px;transform:rotate(90deg);overflow:hidden;background:#1a0b3a}
+.stage{position:absolute;left:50%;top:56%;width:0;height:0;opacity:0;transform:scale(.82)}
+.note{position:absolute;left:-45px;top:-94px;width:90px;height:120px;transform-origin:50% 100%;will-change:transform}
+.note svg{position:absolute;inset:0;width:90px;height:120px;overflow:visible}
+.shadow{position:absolute;left:-36px;top:22px;width:72px;height:10px;border-radius:50%;background:rgba(0,0,0,.42);filter:blur(4px)}
+.drop{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.prog{position:absolute;left:-90px;top:94px;width:180px;height:6px;border-radius:3px;background:rgba(255,255,255,.26);overflow:hidden}
+.prog i{position:absolute;inset:0;border-radius:3px;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.prog.run i{animation:load 5.6s linear forwards}
+@keyframes load{
+  0%{transform:scaleX(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  14%{transform:scaleX(.24);animation-timing-function:ease-in-out}
+  26%{transform:scaleX(.29);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  42%{transform:scaleX(.58);animation-timing-function:ease-in-out}
+  58%{transform:scaleX(.63);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+  74%{transform:scaleX(.86);animation-timing-function:ease-in-out}
+  86%{transform:scaleX(.9);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  100%{transform:scaleX(1)}}
+.hbar{position:absolute;left:50%;bottom:7px;width:150px;height:5px;margin-left:-75px;border-radius:3px;background:rgba(255,255,255,.6)}
+</style>
+</head>
+<body>
+<div class="dev" id="dev">
+  <div class="body"></div>
+  <i class="btn a"></i><i class="btn b"></i><i class="btn c"></i><i class="btn d"></i>
+  <div class="screen" id="screen">
+    <div class="island"></div>
+    <div class="home" id="home">
+      <iframe class="bg" src="../grain-studio/index.html?embed&style=orbs&cols=2e065c,000fb2,b366ff,004748&scale=0.89&blur=140&glow=0&speed=0.25&fx=0&fxamt=0.67&pixcol=1&grain=0&screen=0&v=4" tabindex="-1" aria-hidden="true"></iframe>
+      <div class="sb"><span>9:41</span><span class="r">
+<svg width="18" height="12" viewBox="0 0 19 12" fill="#fff"><rect x="0" y="8" width="3.2" height="4" rx="1"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1"/><rect x="10" y="3" width="3.2" height="9" rx="1"/><rect x="15" y="0" width="3.2" height="12" rx="1"/></svg>
+<svg width="16" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2.5c2.4 0 4.6.9 6.3 2.5l1.2-1.2A10.6 10.6 0 0 0 8.5.8 10.6 10.6 0 0 0 1 3.8l1.2 1.2a8.9 8.9 0 0 1 6.3-2.5zm0 3.4c1.5 0 2.8.5 3.9 1.5l1.2-1.2a7.3 7.3 0 0 0-10.2 0l1.2 1.2c1.1-1 2.4-1.5 3.9-1.5zm0 3.4c-.6 0-1.1.2-1.5.6L8.5 11.4 10 9.9c-.4-.4-.9-.6-1.5-.6z"/></svg>
+<svg width="26" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="rgba(255,255,255,.45)"/><rect x="2.2" y="2.2" width="19.6" height="8.6" rx="2.4" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" fill="rgba(255,255,255,.45)"/></svg>
+</span></div>
+      <div class="grid"><div class="widget"><span class="c">Tel Aviv</span><span class="t">18°</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="#ffd84d" stroke-width="2" stroke-linecap="round"/></svg><span class="d">Sunny</span><span class="hl">H:21° L:14°</span></div><div class="ai"><div class="ic cal"><b>FRI</b><i>11</i></div><span class="lb">Calendar</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#2c2c2e,#111)"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg></div><span class="lb">Clock</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#5fd36b,#2fa84f)"><svg viewBox="0 0 40 40"><path d="M14 31l-8-3V8l8 3 12-3 8 3v20l-8-3-12 3zM14 11v20M26 8v20"/></svg></div><span class="lb">Maps</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#ffd95a,#f7b500)"><svg viewBox="0 0 40 40"><path d="M11 12h18M11 19h18M11 26h11"/></svg></div><span class="lb">Notes</span></div><div class="ai"><div class="ic hicon" id="hicon"></div><span class="lb">Simply Piano</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#4fb3ff,#1a73ff)"><svg viewBox="0 0 40 40"><rect x="6" y="10" width="28" height="20" rx="4"/><path d="M7 12l13 9 13-9"/></svg></div><span class="lb">Mail</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#ffad3b,#ff7a00)"><svg viewBox="0 0 40 40"><path d="M20 12c-4-3-9-3-13-2v20c4-1 9-1 13 2 4-3 9-3 13-2V10c-4-1-9-1-13 2zM20 12v20"/></svg></div><span class="lb">Books</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#a1a1a6,#6d6d72)"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="5"/><path d="M20 6v5M20 29v5M6 20h5M29 20h5M10 10l3.5 3.5M26.5 26.5 30 30M10 30l3.5-3.5M26.5 13.5 30 10"/></svg></div><span class="lb">Settings</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#8e8e93,#5a5a5f)"><svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="20" rx="5"/><circle cx="20" cy="22" r="5.5"/><path d="M15 12l2-4h6l2 4"/></svg></div><span class="lb">Camera</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#2c2c2e,#000)"><svg viewBox="0 0 40 40"><rect x="6" y="11" width="28" height="20" rx="5"/><path d="M6 17h28M24 24h5"/></svg></div><span class="lb">Wallet</span></div><div class="ai"><div class="ic" style="background:#fff"><svg viewBox="0 0 40 40" style="stroke:#ff3b6b"><path d="M20 31s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 17c0 7.5-11 14-11 14z" fill="#ff3b6b"/></svg></div><span class="lb">Health</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#3d8bff,#174ee0)"><svg viewBox="0 0 40 40"><path d="M8 11h14M15 8v3M11 11c1 5 5 9 10 11M19 11c-1 5-5 9-10 11M22 31l5-12 5 12M24 27h6"/></svg></div><span class="lb">Translate</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#57b8ff,#1e7bff)"><svg viewBox="0 0 40 40"><path d="M7 13a3 3 0 0 1 3-3h7l3 3h10a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3z"/></svg></div><span class="lb">Files</span></div><div class="ai"><div class="ic" style="background:#fff"><svg viewBox="0 0 40 40" style="stroke:#8e8e93"><circle cx="11" cy="13" r="2.5" fill="#ff9500" stroke="none"/><circle cx="11" cy="20" r="2.5" fill="#007aff" stroke="none"/><circle cx="11" cy="27" r="2.5" fill="#34c759" stroke="none"/><path d="M17 13h14M17 20h14M17 27h14"/></svg></div><span class="lb">Reminders</span></div><div class="ai"><div class="ic" style="background:#111"><svg viewBox="0 0 40 40"><path d="M7 27l8-8 5 5 12-12M25 12h7v7" style="stroke:#34c759"/></svg></div><span class="lb">Stocks</span></div><div class="ai"><div class="ic" style="background:linear-gradient(#ffb340,#ff8a00)"><svg viewBox="0 0 40 40"><path d="M7 19l13-11 13 11M11 16v15h18V16"/></svg></div><span class="lb">Home</span></div></div>
+      <div class="search"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>Search</div>
+      <div class="dock"><div class="ic" style="background:linear-gradient(#6be37a,#2fbf4f)"><svg viewBox="0 0 40 40"><path d="M12 7h5l2.5 6.5-3.5 2.5a17 17 0 0 0 8 8l2.5-3.5L33 23v5a3 3 0 0 1-3 3A24 24 0 0 1 9 10a3 3 0 0 1 3-3z" fill="#fff" stroke="none"/></svg></div><div class="ic" style="background:linear-gradient(#5ab8ff,#1a6dff)"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M25 15l-3.5 6.5L15 25l3.5-6.5z" fill="#fff"/></svg></div><div class="ic" style="background:linear-gradient(#6be37a,#2fbf4f)"><svg viewBox="0 0 40 40"><path d="M20 8c-8 0-14 5-14 11 0 3.5 2 6.5 5 8.5L10 33l6-3c1.3.3 2.6.5 4 .5 8 0 14-5 14-11S28 8 20 8z" fill="#fff" stroke="none"/></svg></div><div class="ic" style="background:linear-gradient(#ff5f7e,#ff2d55)"><svg viewBox="0 0 40 40"><path d="M16 28V11l15-3v17"/><circle cx="12.5" cy="28" r="3.5" fill="#fff"/><circle cx="27.5" cy="25" r="3.5" fill="#fff"/></svg></div></div>
+    </div>
+    <div class="heroic" id="heroic"></div><div class="ring" id="ring"></div><div class="mic" id="mic"></div>
+    <div class="app" id="app">
+      <div class="land">
+        <iframe class="bg" src="../grain-studio/index.html?embed&style=orbs&cols=2e065c,000fb2,b366ff,004748&scale=0.89&blur=140&glow=0&speed=0.25&fx=0&fxamt=0.67&pixcol=1&grain=0&screen=0&v=4" tabindex="-1" aria-hidden="true"></iframe>
+        <div class="stage" id="stage">
+          <div class="shadow" id="shadow"></div>
+          <div class="prog" id="prog"><i></i></div>
+          <div class="note" id="note">
+            <!-- quarter note -->
+      <svg viewBox="0 0 60 80"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(8 0)"><line x1="32.5" y1="60" x2="32.5" y2="12" stroke-width="8.5"/><ellipse cx="22" cy="62" rx="15" ry="12" transform="rotate(-18 22 62)" stroke="none"/><ellipse cx="17" cy="57" rx="5" ry="3" transform="rotate(-18 17 57)" fill="#fff" opacity=".32"/></g></svg>
+      <!-- eighth note -->
+      <svg viewBox="0 0 60 80" style="opacity:0"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 0)"><line x1="32.5" y1="60" x2="32.5" y2="12" stroke-width="8.5"/><path d="M32.5 12c0 9 6 12 12 16 6 4 7 11 4 18" fill="none" stroke-width="8.5"/><ellipse cx="22" cy="62" rx="15" ry="12" transform="rotate(-18 22 62)" stroke="none"/><ellipse cx="17" cy="57" rx="5" ry="3" transform="rotate(-18 17 57)" fill="#fff" opacity=".32"/></g></svg>
+      <!-- beamed eighths -->
+      <svg viewBox="0 0 60 80" style="opacity:0"><g fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.5 0)"><polygon points="19.80,19.50 51.80,12.50 51.80,58.00 50.80,58.00 50.80,17.44 20.80,21.56 20.80,64.00 19.80,64.00" stroke-width="7"/><ellipse cx="12" cy="66" rx="12.5" ry="10" transform="rotate(-18 12 66)" stroke="none"/><ellipse cx="43" cy="60" rx="12.5" ry="10" transform="rotate(-18 43 60)" stroke="none"/><ellipse cx="8" cy="62" rx="4" ry="2.5" transform="rotate(-18 8 62)" fill="#fff" opacity=".32"/><ellipse cx="39" cy="56" rx="4" ry="2.5" transform="rotate(-18 39 56)" fill="#fff" opacity=".32"/></g></svg>
+          </div>
+        </div>
+        <div class="hbar"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var dev=$('dev'),screen=$('screen'),home=$('home'),hicon=$('hicon'),app=$('app');
+  var stage=$('stage'),note=$('note'),shadow=$('shadow'),prog=$('prog'),svgs=note.querySelectorAll('svg');
+  var COLORS=['#b366ff','#5a8cff','#3fe0e8'];
+  var CYCLE=1050,CONTACT=170,H=92,idx=0,last=-1,t0=0,running=false;
+  var EASE='cubic-bezier(.2,.8,.2,1)';
+
+  // Fit the phone: upright for the home screen, turned for the app
+  var DW=426,DH=898,landscape=false;
+  function fitP(){return Math.min(innerHeight*.92/DH,innerWidth*.92/DW)}
+  function fitL(){return Math.min(innerWidth*.92/DH,innerHeight*.92/DW)}
+  function tP(){return 'rotate(0deg) scale('+fitP()+')'}
+  function tL(){return 'rotate(-90deg) scale('+fitL()+')'}
+  function size(){dev.style.transform=landscape?tL():tP()}
+  addEventListener('resize',size);size();
+
+  function setNote(i){
+    idx=i;
+    svgs.forEach(function(s,j){s.style.opacity=j===i?1:0});
+    note.style.color=COLORS[i];
+    note.style.filter='drop-shadow(0 0 14px '+COLORS[i]+'66)';
+  }
+  var parts=[],prev=performance.now();
+  var HALF=[22,26,40]; // half the note's base width in px, per note
+  function drops(color){
+    var n=8+Math.floor(Math.random()*3),w=HALF[idx];
+    for(var i=0;i<n;i++){
+      var side=i%2?1:-1,r=4.5+Math.random()*5.5,d=document.createElement('i');
+      d.className='drop';d.style.cssText='width:'+r+'px;height:'+r+'px;margin:'+(-r/2)+'px 0 0 '+(-r/2)+'px;background:'+color+';box-shadow:0 0 8px '+color+'99';
+      stage.appendChild(d);
+      parts.push({el:d,x:side*w*(.55+Math.random()*.45),y:22,vx:side*(170+Math.random()*190),vy:-(150+Math.random()*210),life:0,max:380+Math.random()*180});
+    }
+  }
+  function stepParts(dt){
+    for(var i=parts.length-1;i>=0;i--){
+      var q=parts[i];q.life+=dt*1000;
+      q.vy+=1900*dt;q.vx*=Math.pow(.35,dt);q.x+=q.vx*dt;q.y+=q.vy*dt;
+      var k=q.life/q.max;
+      if(k>=1){q.el.remove();parts.splice(i,1);continue}
+      q.el.style.transform='translate('+q.x+'px,'+q.y+'px) scale('+(1-.6*k)+')';
+      q.el.style.opacity=k<.6?1:1-(k-.6)/.4;
+    }
+  }
+  function frame(now){
+    var dt=Math.min(.05,(now-prev)/1000);prev=now;stepParts(dt);
+    var e=now-t0,c=Math.floor(e/CYCLE),t=e%CYCLE;
+    if(c!==last){last=c;if(c>0){setNote((idx+1)%3);drops(COLORS[idx])}}
+    var y=0,sx=1,sy=1;
+    if(t<CONTACT){ // squash on landing, then recover
+      var k=t/CONTACT,sq=Math.sin(k*Math.PI)*(1-k*.3);
+      sy=1-.24*sq;sx=1+.18*sq;
+    }else{ // flight
+      var f=(t-CONTACT)/(CYCLE-CONTACT);
+      y=-H*4*f*(1-f);
+      var st=.06*Math.sin(f*Math.PI);sy=1+st;sx=1-st*.6;
+      if(f>.88){var g=(f-.88)/.12;sy=1+.1*g;sx=1-.06*g}
+    }
+    note.style.transform='translateY('+y+'px) scale('+sx+','+sy+')';
+    var h=-y/H;shadow.style.transform='scale('+(1-.45*h)+')';shadow.style.opacity=1-.7*h;
+    requestAnimationFrame(frame);
+  }
+
+  var _frame=frame;
+  frame=function(now){
+    if(running){_frame(now)}else{var dt=Math.min(.05,(now-prev)/1000);prev=now;stepParts(dt);requestAnimationFrame(frame)}
+  };
+
+  // Where the icon sits on the screen (in screen points)
+  var heroic=$('heroic'),ring=$('ring'),mic=$('mic'),IR;
+  function measure(){
+    var keep=dev.style.transform;dev.style.transform=tP();
+    var s=fitP(),a=hicon.getBoundingClientRect(),b=screen.getBoundingClientRect();
+    IR={x:(a.left-b.left)/s,y:(a.top-b.top)/s,w:a.width/s,h:a.height/s};
+    dev.style.transform=keep;
+  }
+  function place(el,pad){el.style.left=(IR.x-pad)+'px';el.style.top=(IR.y-pad)+'px';el.style.width=(IR.w+2*pad)+'px';el.style.height=(IR.h+2*pad)+'px'}
+  // Close-up on the icon, then pull back to the whole phone
+  function tHero(){
+    var Z=Math.min(innerHeight*.36,innerWidth*.3)/62;
+    var ox=12+IR.x+IR.w/2-213,oy=12+IR.y+IR.h/2-449;
+    return 'translate('+(-Z*ox)+'px,'+(-Z*oy)+'px) rotate(0deg) scale('+Z+')';
+  }
+  var intro=null,introDone=false;
+  function startIntro(){
+    measure();place(heroic,0);place(ring,0);place(mic,0);
+    dev.style.transform=tHero();home.style.filter='blur(5px)';
+    intro=setTimeout(function(){
+      dev.animate([{transform:tHero()},{transform:tP()}],{duration:1700,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).onfinish=function(){size();this.cancel();endIntro()};
+      home.animate([{filter:'blur(5px)'},{filter:'blur(0px)'}],{duration:1500,delay:200,easing:'ease-out',fill:'forwards'});
+    },1400);
+  }
+  function endIntro(){
+    if(introDone)return;introDone=true;clearTimeout(intro);
+    home.getAnimations().forEach(function(a){a.cancel()});home.style.filter='';
+    heroic.style.display='none';ring.classList.add('on');
+  }
+
+  // Tap: the icon grows and melts into the app, then the phone turns
+  var opened=false;
+  function open(){
+    if(opened)return;opened=true;
+    if(!introDone){dev.getAnimations().forEach(function(a){a.cancel()});size();endIntro()}
+    ring.classList.remove('on');ring.style.opacity=0;
+    var x=IR.x,y=IR.y,w=IR.w,h=IR.h;
+    hicon.classList.add('down');
+    setTimeout(function(){
+      hicon.classList.remove('down');hicon.style.opacity=0;
+      var from='inset('+y+'px '+(402-x-w)+'px '+(874-y-h)+'px '+x+'px round 15px)';
+      app.style.opacity=1;
+      app.animate([{clipPath:from},{clipPath:'inset(-2px -2px -2px -2px round 56px)'}],{duration:620,easing:EASE,fill:'forwards'}).onfinish=function(){home.style.visibility='hidden'};
+      mic.style.opacity=1;
+      mic.animate([
+        {left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:'15px',filter:'blur(0px)',opacity:1},
+        {left:'-40px',top:(437-241)+'px',width:'482px',height:'482px',borderRadius:'110px',filter:'blur(18px)',opacity:.85,offset:.6},
+        {left:'-120px',top:(437-321)+'px',width:'642px',height:'642px',borderRadius:'160px',filter:'blur(40px)',opacity:0}
+      ],{duration:900,easing:EASE,fill:'forwards'});
+      home.animate([{transform:'scale(1)',filter:'blur(0)',opacity:1},{transform:'scale(1.1)',filter:'blur(8px)',opacity:0}],{duration:560,easing:EASE,fill:'forwards'});
+      setTimeout(function(){
+        landscape=true;
+        dev.animate([{transform:tP()},{transform:tL()}],{duration:900,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}).onfinish=function(){size();this.cancel()};
+        setTimeout(function(){
+          setNote(0);last=-1;t0=performance.now()-CONTACT;running=true;
+          stage.animate([{opacity:0},{opacity:1}],{duration:380,fill:'forwards'});
+          void prog.offsetWidth;prog.classList.add('run');
+        },700);
+      },750);
+    },140);
+  }
+  hicon.addEventListener('click',open);
+  heroic.style.pointerEvents='auto';heroic.style.cursor='pointer';heroic.addEventListener('click',open);
+  (document.readyState==='complete'?Promise.resolve():new Promise(function(r){addEventListener('load',r)})).then(startIntro);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
