@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flows: web app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ecebf2;font-family:Inter,system-ui,sans-serif;color:#16161d;-webkit-font-smoothing:antialiased}
+.stage{width:1440px;transform-origin:0 0;padding:0}
+.app{position:relative;width:1440px;height:900px;display:flex;background:#fff;overflow:hidden;border-radius:18px;box-shadow:0 40px 80px -30px rgba(30,20,80,.25),0 0 0 1px rgba(20,20,40,.06)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.av{border-radius:50%;object-fit:cover;flex:none;display:block}
+/* rail */
+.rail{width:68px;background:#f6f6f9;border-right:1px solid #ececf1;display:flex;flex-direction:column;align-items:center;padding:16px 0}
+.logo{width:36px;height:36px;margin-bottom:22px}
+.ri{position:relative;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#7a7a8c;margin-bottom:6px}
+.ri.on{background:#fff;color:#4f43f0;box-shadow:0 1px 2px rgba(20,20,60,.08),0 0 0 1px #ececf1}
+.ri b{position:absolute;top:4px;right:3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#4f43f0;color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 2px #f6f6f9}
+.ri i{position:absolute;top:9px;right:9px;width:7px;height:7px;border-radius:50%;background:#ff5a7a;box-shadow:0 0 0 2px #f6f6f9}
+.rsp{flex:1}
+.me{position:relative;margin-top:8px}
+.me:after,.dm .on:after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22c38e;box-shadow:0 0 0 2px #f6f6f9}
+/* sidebar */
+.side{width:268px;border-right:1px solid #ececf1;display:flex;flex-direction:column;background:#fbfbfd}
+.ws{height:64px;padding:0 14px 0 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #ececf1}
+.ws h2{font-size:15px;font-weight:650;letter-spacing:-.01em}
+.ws .ch{color:#9a9aab;width:16px;height:16px}
+.ws .cp{margin-left:auto;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px #ececf1,0 1px 2px rgba(20,20,60,.06);color:#3b3b4a}
+.ws .cp svg{width:17px;height:17px}
+.search{margin:14px 14px 6px;height:36px;border-radius:10px;background:#f1f1f5;display:flex;align-items:center;gap:8px;padding:0 10px;color:#9393a4;font-size:13.5px}
+.search svg{width:16px;height:16px}
+.search kbd{margin-left:auto;font:500 11px Inter;color:#9a9aab;background:#fff;border-radius:5px;padding:2px 6px;box-shadow:0 0 0 1px #e6e6ee}
+.nav{padding:6px 10px;overflow:hidden}
+.qk{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:9px;font-size:14px;color:#3b3b4a}
+.qk svg{width:18px;height:18px;color:#8a8a9c}
+.qk .n{margin-left:auto;font-size:12px;color:#8a8a9c;font-weight:500}
+.sec{margin:16px 10px 4px;font-size:12px;font-weight:600;color:#8a8a9c;display:flex;align-items:center;gap:4px}
+.sec svg{width:14px;height:14px}
+.sec .pl{margin-left:auto;width:16px;height:16px}
+.it{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:9px;font-size:14px;color:#55556a}
+.it .h{width:18px;text-align:center;color:#a0a0b0;font-weight:500;font-size:15px}
+.it.ur{color:#16161d;font-weight:600}
+.it.ur .h{color:#55556a}
+.it.act{background:#efedff;color:#3d31d9;font-weight:600}
+.it.act .h{color:#4f43f0}
+.it .c{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#4f43f0;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center}
+.it .c.mu{background:#e9e9f0;color:#6b6b7b}
+.dm .av{width:22px;height:22px}
+.dm .on{position:relative}
+.dm .on:after{width:8px;height:8px;box-shadow:0 0 0 2px #fbfbfd;right:-2px;bottom:-2px}
+.mail .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff;flex:none}
+.mail .tx{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cm .ic{width:22px;height:22px;border-radius:7px;flex:none}
+/* main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.hd{height:64px;border-bottom:1px solid #ececf1;display:flex;align-items:center;padding:0 20px 0 24px;gap:12px}
+.hd h1{font-size:16px;font-weight:650;letter-spacing:-.01em;display:flex;align-items:center;gap:6px}
+.hd h1 span{color:#a0a0b0;font-weight:500}
+.hd .tp{font-size:13px;color:#8a8a9c;padding-left:12px;border-left:1px solid #ececf1;white-space:nowrap}
+.hd .rt{margin-left:auto;display:flex;align-items:center;gap:6px}
+.stack{display:flex;align-items:center;height:32px;padding:0 10px 0 4px;border-radius:16px;box-shadow:0 0 0 1px #ececf1;font-size:12.5px;font-weight:600;color:#55556a;margin-right:6px}
+.stack img{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px #fff;margin-right:-7px}
+.stack em{font-style:normal;margin-left:14px}
+.ib{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#5c5c70}
+.ib svg{width:19px;height:19px}
+.tabs{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid #ececf1;height:42px;align-items:center}
+.tabs span{font-size:13px;color:#7a7a8c;padding:6px 10px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.tabs span svg{width:15px;height:15px}
+.tabs .on{color:#16161d;background:#f3f3f7;font-weight:600}
+.msgs{flex:1;overflow:hidden;padding:8px 0 0;display:flex;flex-direction:column;justify-content:flex-end}
+.day{display:flex;align-items:center;gap:12px;margin:10px 24px 6px;font-size:12px;font-weight:600;color:#8a8a9c}
+.day:before,.day:after{content:"";flex:1;height:1px;background:#efeff4}
+.m{display:flex;gap:12px;padding:8px 24px;position:relative}
+.m.hl{background:#fafaff}
+.m.cont{padding-top:2px}
+.m .av{width:38px;height:38px;border-radius:11px}
+.m .gap{width:38px;flex:none}
+.m .b{min-width:0;flex:1}
+.m .nm{display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:650;margin-bottom:2px}
+.m .nm time{font-size:12px;color:#a0a0b0;font-weight:500}
+.m .nm .tag{font-size:11px;font-weight:600;color:#4f43f0;background:#efedff;padding:1px 6px;border-radius:5px}
+.m p{font-size:14.5px;line-height:1.55;color:#2c2c38}
+.m p .mn{color:#4f43f0;background:#efedff;border-radius:5px;padding:0 4px;font-weight:550}
+.m p code{font:500 13px ui-monospace,Menlo,monospace;background:#f3f3f7;border-radius:5px;padding:1px 5px;color:#c2275b}
+.rx{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rx span{height:26px;padding:0 9px;border-radius:13px;background:#f5f5f8;box-shadow:inset 0 0 0 1px #ececf1;font-size:12.5px;font-weight:600;color:#55556a;display:flex;align-items:center;gap:5px}
+.rx span.mine{background:#efedff;box-shadow:inset 0 0 0 1px #d9d4ff;color:#3d31d9}
+.rx .add{width:26px;padding:0;justify-content:center;color:#9a9aab}
+.rx .add svg{width:15px;height:15px}
+.file{margin-top:8px;display:flex;align-items:center;gap:12px;width:340px;padding:10px 12px;border-radius:12px;box-shadow:inset 0 0 0 1px #ececf1;background:#fff}
+.file .fi{width:38px;height:44px;border-radius:7px;background:linear-gradient(160deg,#ff7b6b,#f0465f);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;position:relative}
+.file .fi:before{content:"";position:absolute;right:0;top:0;width:11px;height:11px;background:linear-gradient(225deg,#fff 50%,rgba(0,0,0,.15) 50%);border-radius:0 7px 0 3px;opacity:.9}
+.file b{display:block;font-size:13.5px;font-weight:600}
+.file small{font-size:12px;color:#8a8a9c}
+.file .dl{margin-left:auto;color:#6b6b7b}
+.thr{margin-top:8px;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#4f43f0;padding:4px 10px 4px 4px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px #ececf1}
+.thr img{width:22px;height:22px;border-radius:7px}
+.thr img+img{margin-left:-12px;box-shadow:0 0 0 2px #fff}
+.thr small{color:#9a9aab;font-weight:500}
+.typing{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#8a8a9c;padding:4px 24px 6px 74px}
+.typing i{display:inline-flex;gap:3px}
+.typing i b{width:5px;height:5px;border-radius:50%;background:#b8b8c8}
+.cmp{margin:4px 20px 20px;border-radius:14px;box-shadow:inset 0 0 0 1px #e3e3ea,0 6px 16px -10px rgba(30,20,80,.18);background:#fff}
+.cmp .tb{display:flex;align-items:center;gap:2px;padding:8px 10px 0}
+.cmp .tb span{width:30px;height:28px;border-radius:7px;display:grid;place-items:center;color:#8a8a9c}
+.cmp .tb span svg{width:16px;height:16px}
+.cmp .tb .sep{width:1px;height:16px;background:#ececf1;margin:0 4px}
+.cmp .in{padding:10px 16px 6px;font-size:14.5px;color:#a0a0b0}
+.cmp .ft{display:flex;align-items:center;gap:2px;padding:4px 10px 10px}
+.cmp .ft span{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#7a7a8c}
+.cmp .ft span svg{width:18px;height:18px}
+.cmp .ft .sd{margin-left:auto;width:auto;padding:0 12px 0 14px;gap:6px;display:flex;background:#4f43f0;color:#fff;font-size:13px;font-weight:600;border-radius:9px}
+.cmp .ft .sd svg{width:16px;height:16px}
+/* thread */
+.th{width:356px;border-left:1px solid #ececf1;display:flex;flex-direction:column;background:#fff}
+.th .hd{padding:0 14px 0 20px}
+.th .hd h1{font-size:15px}
+.th .hd small{font-size:13px;color:#8a8a9c;font-weight:500}
+.th .msgs{justify-content:flex-start;padding-top:14px}
+.th .m{padding:8px 20px}
+.th .m .av{width:32px;height:32px;border-radius:9px}
+.th .m p{font-size:14px}
+.th .rc{display:flex;align-items:center;gap:10px;margin:6px 20px;font-size:12px;color:#8a8a9c;font-weight:500}
+.th .rc:after{content:"";flex:1;height:1px;background:#efeff4}
+.code{margin-top:8px;border-radius:10px;background:#16161f;color:#d6d6e4;font:500 12px/1.6 ui-monospace,Menlo,monospace;padding:10px 12px;white-space:pre}
+.code .k{color:#b9a7ff}.code .s{color:#7fe0b8}.code .c{color:#6c6c84}
+.th .cmp{margin:4px 16px 16px}
+.th .cmp .in{padding:12px 14px 4px}
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#7a7a8c;padding:0 14px 4px}
+.chk i{width:15px;height:15px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #c9c9d6}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="app">
+
+  <!-- Rail -->
+  <nav class="rail">
+    <svg class="logo" viewBox="0 0 36 36"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f5cff"/><stop offset="1" stop-color="#3f38e6"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#lg)"/><path d="M9 14.5c3-3.2 6-3.2 9 0s6 3.2 9 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M9 21.5c3-3.2 6-3.2 9 0s6 3.2 9 0" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span class="ri on"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+    <span class="ri"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg><b>4</b></span>
+    <span class="ri"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.6c2.6-.3 4.5 1.1 5 3.9"/></svg></span>
+    <span class="ri"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i></i></span>
+    <span class="ri"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg></span>
+    <span class="rsp"></span>
+    <span class="ri"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
+    <span class="me"><img class="av" src="art/a4.jpg" width="34" height="34" alt="Ariel"></span>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="side">
+    <div class="ws"><h2>Flows HQ</h2><svg class="i ch" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      <span class="cp"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span></div>
+    <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search Flows<kbd>⌘K</kbd></div>
+    <div class="nav">
+      <div class="qk"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h4l2 3h4l2-3h4"/><path d="M5.5 5.5h13L21 12v6a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-6z"/></svg>Unreads<span class="n">18</span></div>
+      <div class="qk"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>Threads<span class="n">3</span></div>
+      <div class="qk"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg>Mentions</div>
+
+      <div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Channels<svg class="i pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="it act"><span class="h">#</span>devops</div>
+      <div class="it ur"><span class="h">#</span>engineering<span class="c">2</span></div>
+      <div class="it ur"><span class="h">#</span>product-design<span class="c">7</span></div>
+      <div class="it"><span class="h">#</span>marketing</div>
+      <div class="it"><span class="h">#</span>random</div>
+
+      <div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Direct messages<svg class="i pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="it dm ur"><span class="on"><img class="av" src="art/a3.jpg" alt=""></span>Maya Johnson<span class="c">1</span></div>
+      <div class="it dm"><span class="on"><img class="av" src="art/a6.jpg" alt=""></span>Liam Walsh</div>
+      <div class="it dm"><span><img class="av" src="art/a5.jpg" alt=""></span>Priya Nair, Tom</div>
+
+      <div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Email<svg class="i pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="it mail ur"><span class="ic" style="background:#0f9d76">AW</span><span class="tx">Acme: contract renewal</span><span class="c">2</span></div>
+      <div class="it mail"><span class="ic" style="background:#e08a1e">ST</span><span class="tx">Stripe: payout sent</span></div>
+
+      <div class="sec"><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>Communities</div>
+      <div class="it cm"><span class="ic" style="background:linear-gradient(135deg,#ff9a62,#ff5f8a)"></span>Design Systems Club<span class="c mu">12</span></div>
+    </div>
+  </aside>
+
+  <!-- Channel -->
+  <section class="main">
+    <div class="hd"><h1><span>#</span>devops</h1><div class="tp">Deploys, incidents and infra</div>
+      <div class="rt"><div class="stack"><img src="art/a1.jpg" alt=""><img src="art/a7.jpg" alt=""><img src="art/a8.jpg" alt=""><em>52</em></div>
+        <span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <span class="ib"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <span class="ib"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg></span></div></div>
+    <div class="tabs"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Messages</span><span><svg class="i" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Files</span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 17v5M9 10.8V5h6v5.8l3 3.2H6z"/></svg>Pinned</span><span><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
+
+    <div class="msgs">
+      <div class="m"><img class="av" src="art/a5.jpg" alt=""><div class="b"><div class="nm">Priya Nair<time>Yesterday 6:40 PM</time></div>
+        <p>Rotated the staging database credentials. If your local env breaks, pull the latest <code>.env.example</code>.</p></div></div>
+      <div class="day">Today</div>
+      <div class="m"><img class="av" src="art/a8.jpg" alt=""><div class="b"><div class="nm">Noam Levi<time>1:12 PM</time></div>
+        <p>Heads up: the 2.14 release is on staging. Smoke tests are green, so I'm planning to ship to prod at 3.</p>
+        <div class="rx"><span class="mine">🚀 6</span><span>👀 2</span><span class="add"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span></div></div></div>
+      <div class="m hl"><img class="av" src="art/a3.jpg" alt=""><div class="b"><div class="nm">Maya Johnson<time>1:14 PM</time></div>
+        <p>I'm getting a <code>502</code> on the billing webhook since this morning. Can someone help me troubleshoot? Logs below in the thread.</p>
+        <div class="thr"><img src="art/a8.jpg" alt=""><img src="art/a1.jpg" alt=""><img src="art/a4.jpg" alt="">3 replies <small>Last reply 2 min ago</small></div></div></div>
+      <div class="m"><img class="av" src="art/a4.jpg" alt=""><div class="b"><div class="nm">Ariel Verber<time>1:16 PM</time></div>
+        <p>Quick note, I'm out tomorrow morning for a doctor's appointment. Reachable here if anything comes up.</p>
+        <div class="rx"><span>🙏 4</span><span>👍 3</span></div></div></div>
+      <div class="m"><img class="av" src="art/a8.jpg" alt=""><div class="b"><div class="nm">Noam Levi<time>1:18 PM</time></div>
+        <p><span class="mn">@Ariel</span> here's the updated pitch deck you asked for.</p>
+        <div class="file"><span class="fi">PDF</span><div><b>Pitch deck v3.pdf</b><small>4.2 MB</small></div><svg class="i dl" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg></div></div></div>
+      <div class="typing"><i><b></b><b></b><b></b></i>Kenji is typing…</div>
+    </div>
+
+    <div class="cmp">
+      <div class="tb"><span><svg class="i" viewBox="0 0 24 24"><path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M14 5h-4M14 19h-4M14 5l-4 14"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><i class="sep"></i><span><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></svg></span></div>
+      <div class="in">Message #devops</div>
+      <div class="ft"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <span class="sd">Send<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </section>
+
+  <!-- Thread -->
+  <aside class="th">
+    <div class="hd"><h1>Thread</h1><small>#devops</small><div class="rt"><span class="ib"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span></div></div>
+    <div class="msgs">
+      <div class="m"><img class="av" src="art/a3.jpg" alt=""><div class="b"><div class="nm">Maya Johnson<time>1:14 PM</time></div>
+        <p>I'm getting a <code>502</code> on the billing webhook since this morning. Can someone help me troubleshoot?</p>
+        <div class="code"><span class="c"># webhook.log</span>
+POST /hooks/billing  <span class="k">502</span>  3012ms
+<span class="s">billing-svc</span>: upstream timeout</div></div></div>
+      <div class="rc">3 replies</div>
+      <div class="m"><img class="av" src="art/a8.jpg" alt=""><div class="b"><div class="nm">Noam Levi<time>1:15 PM</time></div>
+        <p>Looks like the service restarted at 9:40. Checking the pod limits now.</p></div></div>
+      <div class="m"><img class="av" src="art/a1.jpg" alt=""><div class="b"><div class="nm">Kenji Sato<time>1:19 PM</time></div>
+        <p>Found it, memory limit was too low after the last deploy. Bumped it to 1 GB, should be back.</p>
+        <div class="rx"><span class="mine">🙌 3</span><span>✅ 1</span></div></div></div>
+      <div class="m"><img class="av" src="art/a3.jpg" alt=""><div class="b"><div class="nm">Maya Johnson<time>1:21 PM</time></div>
+        <p>All green now. Thank you both!</p></div></div>
+    </div>
+    <div class="cmp"><div class="in">Reply…</div>
+      <div class="chk"><i></i>Also send to #devops</div>
+      <div class="ft"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg></span>
+        <span class="sd">Reply<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+  </aside>
+</div>
+</div>
+<script>
+function fit(){var s=document.getElementById('stage'),k=Math.min(1,(innerWidth-48)/1440);s.style.transform='scale('+k+')';s.style.margin=Math.max(24,(innerHeight-900*k)/2)+'px 0 0 '+Math.max(24,(innerWidth-1440*k)/2)+'px';document.body.style.height=(900*k+48)+'px'}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
